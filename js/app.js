@@ -1,12 +1,13 @@
 /**
  * MochiBook Application Entry & View Router
  */
+import { initCloudSession } from './cloud.js';
 import { renderBookshelf } from './components/bookshelf.js';
 import { renderEditorWorkspace } from './components/editor.js';
 import { renderFlipbookPreview } from './components/flipbook.js';
 import { getDefaultPetState, getTodayStr, getYesterdayStr } from './components/pet.js';
 import { renderPinScreen } from './components/pinLock.js';
-import { getAllJournals, getPagesByJournal, getSetting, seedIfEmpty, setSetting } from './db.js';
+import { getAllJournals, getPagesByJournal, getSetting, seedIfEmpty, setSetting, triggerFullCloudSync } from './db.js';
 import { appState } from './state.js';
 
 const appRoot = document.getElementById('app');
@@ -120,6 +121,15 @@ async function init() {
   }
 
   renderCurrentView();
+
+  // Initialize Supabase session & background sync if already logged in
+  initCloudSession().then(async (user) => {
+    if (user) {
+      await triggerFullCloudSync().catch(() => {});
+      await loadJournalsAndCounts();
+      if (appState.view === 'shelf') renderCurrentView();
+    }
+  });
 }
 
 init();
