@@ -4,7 +4,7 @@
 import { COVER_COLORS, COVER_ICONS, COVER_PATTERNS, UI_THEMES } from '../data.js';
 import { deleteJournal, saveJournal, savePage, setSetting, uid } from '../db.js';
 import { appState, escapeHtml, openModal, showToast } from '../state.js';
-import { openCloudSyncModal } from './cloudModal.js';
+import { openCloudSyncModal } from './cloudModal.js?v=4';
 import { buildPetSvg, buildShelfPetBannerHtml, getDefaultPetState, getPetSpecies, getStageForStreak, openPetStudioModal } from './pet.js';
 import { openPinSettingsModal, promptBookPin } from './pinLock.js';
 
