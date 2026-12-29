@@ -2,6 +2,16 @@
  * MochiBook IndexedDB Local Storage Layer
  * Stores journals (folders), pages, media blobs (photos/audio), and app settings locally.
  */
+import {
+  deleteJournalFromCloud,
+  deletePageFromCloud,
+  fetchMediaFromCloud,
+  pushJournalToCloud,
+  pushMediaToCloud,
+  pushPageToCloud,
+  pushSettingsToCloud,
+  syncAllWithCloud,
+} from './cloud.js';
 import { generateDemoPhotoDataUrl } from './data.js';
 
 const DB_NAME = 'MochiBookDB';
@@ -58,8 +68,15 @@ export async function getSetting(key, fallback = null) {
   return row ? row.value : fallback;
 }
 
-export async function setSetting(key, value) {
+export async function setSettingLocal(key, value) {
   return txRun('settings', 'readwrite', (s) => s.put({ key, value }));
+}
+
+export async function setSetting(key, value) {
+  await setSettingLocal(key, value);
+  if (key === 'theme') pushSettingsToCloud({ theme: value });
+  else if (key === 'appPinHash') pushSettingsToCloud({ appPinHash: value });
+  else if (key === 'petState') pushSettingsToCloud({ petState: value });
 }
 
 // --- Journals ---
@@ -68,17 +85,23 @@ export async function getAllJournals() {
   return list.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
 }
 
+export async function saveJournalLocal(journal) {
+  return txRun('journals', 'readwrite', (s) => s.put(journal));
+}
+
 export async function saveJournal(journal) {
   journal.updatedAt = Date.now();
-  return txRun('journals', 'readwrite', (s) => s.put(journal));
+  await saveJournalLocal(journal);
+  pushJournalToCloud(journal);
 }
 
 export async function deleteJournal(journalId) {
   const pages = await getPagesByJournal(journalId);
   for (const p of pages) {
-    await deletePage(p.id);
+    await txRun('pages', 'readwrite', (s) => s.delete(p.id));
   }
-  return txRun('journals', 'readwrite', (s) => s.delete(journalId));
+  await txRun('journals', 'readwrite', (s) => s.delete(journalId));
+  deleteJournalFromCloud(journalId);
 }
 
 // --- Pages ---
@@ -97,22 +120,47 @@ export async function getPagesByJournal(journalId) {
   });
 }
 
-export async function savePage(page) {
-  page.updatedAt = Date.now();
+export async function savePageLocal(page) {
   return txRun('pages', 'readwrite', (s) => s.put(page));
 }
 
+export async function savePage(page) {
+  page.updatedAt = Date.now();
+  await savePageLocal(page);
+  pushPageToCloud(page);
+}
+
 export async function deletePage(pageId) {
-  return txRun('pages', 'readwrite', (s) => s.delete(pageId));
+  await txRun('pages', 'readwrite', (s) => s.delete(pageId));
+  deletePageFromCloud(pageId);
 }
 
 // --- Media Blobs (Photos & Audio) ---
 export async function saveMedia(id, dataUrlOrBlob, mimeType = '') {
-  return txRun('media', 'readwrite', (s) => s.put({ id, data: dataUrlOrBlob, mimeType, createdAt: Date.now() }));
+  await txRun('media', 'readwrite', (s) => s.put({ id, data: dataUrlOrBlob, mimeType, createdAt: Date.now() }));
+  pushMediaToCloud(id, dataUrlOrBlob, mimeType);
 }
 
 export async function getMedia(id) {
-  return txRun('media', 'readonly', (s) => s.get(id));
+  const local = await txRun('media', 'readonly', (s) => s.get(id));
+  if (local && local.data) return local;
+  const cloudBlob = await fetchMediaFromCloud(id);
+  if (cloudBlob) {
+    await txRun('media', 'readwrite', (s) => s.put({ id, data: cloudBlob, mimeType: cloudBlob.type || '', createdAt: Date.now() }));
+    return { id, data: cloudBlob, mimeType: cloudBlob.type || '' };
+  }
+  return null;
+}
+
+export async function triggerFullCloudSync() {
+  return syncAllWithCloud({
+    getAllJournals,
+    getPagesByJournal,
+    saveJournalLocal,
+    savePageLocal,
+    getSetting,
+    setSettingLocal,
+  });
 }
 
 // --- Starter Data Seeding (First Launch) ---
