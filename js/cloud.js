@@ -82,12 +82,14 @@ export async function pushJournalToCloud(journal) {
   if (!user) return;
   const sb = await getSupabase();
   if (!sb) return;
-  await sb.from('journals').upsert({
-    user_id: user.id,
-    id: journal.id,
-    data: journal,
-    updated_at: journal.updatedAt || Date.now(),
-  }).catch(() => {});
+  try {
+    await sb.from('journals').upsert({
+      user_id: user.id,
+      id: journal.id,
+      data: journal,
+      updated_at: journal.updatedAt || Date.now(),
+    });
+  } catch {}
 }
 
 export async function deleteJournalFromCloud(journalId) {
@@ -95,8 +97,10 @@ export async function deleteJournalFromCloud(journalId) {
   if (!user) return;
   const sb = await getSupabase();
   if (!sb) return;
-  await sb.from('pages').delete().eq('user_id', user.id).eq('journal_id', journalId).catch(() => {});
-  await sb.from('journals').delete().eq('user_id', user.id).eq('id', journalId).catch(() => {});
+  try {
+    await sb.from('pages').delete().eq('user_id', user.id).eq('journal_id', journalId);
+    await sb.from('journals').delete().eq('user_id', user.id).eq('id', journalId);
+  } catch {}
 }
 
 export async function pushPageToCloud(page) {
@@ -104,13 +108,15 @@ export async function pushPageToCloud(page) {
   if (!user) return;
   const sb = await getSupabase();
   if (!sb) return;
-  await sb.from('pages').upsert({
-    user_id: user.id,
-    id: page.id,
-    journal_id: page.journalId,
-    data: page,
-    updated_at: page.updatedAt || Date.now(),
-  }).catch(() => {});
+  try {
+    await sb.from('pages').upsert({
+      user_id: user.id,
+      id: page.id,
+      journal_id: page.journalId,
+      data: page,
+      updated_at: page.updatedAt || Date.now(),
+    });
+  } catch {}
 }
 
 export async function deletePageFromCloud(pageId) {
@@ -118,7 +124,9 @@ export async function deletePageFromCloud(pageId) {
   if (!user) return;
   const sb = await getSupabase();
   if (!sb) return;
-  await sb.from('pages').delete().eq('user_id', user.id).eq('id', pageId).catch(() => {});
+  try {
+    await sb.from('pages').delete().eq('user_id', user.id).eq('id', pageId);
+  } catch {}
 }
 
 export async function pushSettingsToCloud({ theme, appPinHash, petState }) {
@@ -133,7 +141,9 @@ export async function pushSettingsToCloud({ theme, appPinHash, petState }) {
   if (theme !== undefined) payload.theme = theme;
   if (appPinHash !== undefined) payload.app_pin_hash = appPinHash;
   if (petState !== undefined) payload.pet_state = petState;
-  await sb.from('user_settings').upsert(payload).catch(() => {});
+  try {
+    await sb.from('user_settings').upsert(payload);
+  } catch {}
 }
 
 export async function pushMediaToCloud(mediaId, blobOrData, mimeType = '') {
