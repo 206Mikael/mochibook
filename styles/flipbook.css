@@ -1,0 +1,239 @@
+/* =========================================================
+   MochiBook 3D Flipbook Preview Mode
+   ========================================================= */
+
+.flipbook-overlay {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 224, 236, 0.72), transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(255, 240, 214, 0.72), transparent 55%),
+    linear-gradient(135deg, #f8e6ec 0%, #f5ece2 100%);
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+}
+
+.flipbook-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(10px);
+  border-bottom: 1.5px dashed var(--border-soft);
+  z-index: 20;
+}
+
+.flipbook-hint {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.flipbook-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px;
+  perspective: 2200px;
+  position: relative;
+}
+
+/* The 3D Open Book Container */
+.book-stage-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  touch-action: pan-y;
+}
+
+.flipbook-nav-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid var(--border-soft);
+  color: var(--text-main);
+  font-size: 1.35rem;
+  font-weight: 800;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 25;
+}
+.flipbook-nav-btn:hover:not(:disabled) {
+  background: var(--accent-primary);
+  color: #fff;
+  border-color: var(--accent-primary);
+  transform: scale(1.08);
+}
+.flipbook-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* 3D Book Body */
+.flipbook-book {
+  position: relative;
+  width: min(82vw, calc(72vh * 1240 / 840), 920px);
+  height: auto;
+  aspect-ratio: 1240 / 840;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 26px 40px rgba(78, 46, 62, 0.25));
+}
+
+.flipbook-book.closed-front {
+  transform: translateX(-25%);
+}
+.flipbook-book.closed-back {
+  transform: translateX(25%);
+}
+
+/* Individual 3D Flipping Leaf (front + back faces) */
+.flip-leaf {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 0.78s cubic-bezier(0.32, 0.02, 0.22, 1);
+  cursor: pointer;
+  will-change: transform;
+}
+
+.flip-leaf.dragging {
+  transition: none;
+}
+
+.flip-leaf.flipped {
+  transform: rotateY(-180deg);
+}
+
+.leaf-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  background: #fffdf8;
+  border: 1px solid rgba(186, 148, 165, 0.28);
+}
+
+.leaf-front {
+  border-radius: 3px 16px 16px 3px;
+  box-shadow: inset 18px 0 28px -18px rgba(84, 48, 66, 0.26);
+}
+
+.leaf-back {
+  transform: rotateY(180deg);
+  border-radius: 16px 3px 3px 16px;
+  box-shadow: inset -18px 0 28px -18px rgba(84, 48, 66, 0.26);
+}
+
+/* Subtle page curl corner hint */
+.leaf-front::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(315deg, rgba(165, 128, 145, 0.18) 0%, rgba(255, 255, 255, 0.85) 48%, transparent 50%);
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+/* Cover Faces inside Flipbook */
+.leaf-cover-face {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 26px 28px 36px;
+  position: relative;
+}
+
+.leaf-cover-face .book-spine {
+  width: 26px;
+}
+
+.leaf-cover-face .book-label {
+  max-width: 78%;
+  padding: 22px 18px;
+}
+
+.leaf-cover-face .book-label-icon {
+  font-size: 2.8rem;
+  margin-bottom: 10px;
+}
+
+.leaf-cover-face .book-label-title {
+  font-size: 1.45rem;
+}
+
+/* Scaled Page Render inside Flipbook Leaf */
+.flip-page-scaler {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 620px;
+  height: 840px;
+  transform-origin: top left;
+}
+
+.flip-page-num {
+  position: absolute;
+  bottom: 12px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--text-light);
+  z-index: 30;
+  pointer-events: none;
+}
+.leaf-front .flip-page-num { right: 18px; }
+.leaf-back .flip-page-num { left: 18px; }
+
+.flipbook-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 14px 20px 22px;
+  z-index: 20;
+}
+
+.flip-progress-pill {
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1.5px solid var(--border-soft);
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--text-main);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 760px) {
+  .flipbook-nav-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 1.1rem;
+  }
+  .flipbook-book {
+    width: 92vw;
+  }
+}
