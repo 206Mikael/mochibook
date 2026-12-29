@@ -4,6 +4,7 @@
 import { COVER_COLORS, COVER_ICONS, COVER_PATTERNS, UI_THEMES } from '../data.js';
 import { deleteJournal, saveJournal, savePage, setSetting, uid } from '../db.js';
 import { appState, escapeHtml, openModal, showToast } from '../state.js';
+import { openCloudSyncModal } from './cloudModal.js';
 import { buildPetSvg, buildShelfPetBannerHtml, getDefaultPetState, getPetSpecies, getStageForStreak, openPetStudioModal } from './pet.js';
 import { openPinSettingsModal, promptBookPin } from './pinLock.js';
 
@@ -74,6 +75,9 @@ export function renderBookshelf(container, { onOpenBook, onReload }) {
               `
             ).join('')}
           </div>
+          <button class="btn btn-soft btn-sm" id="btn-cloud-sync" title="Sinkronisasi Cloud HP & Laptop">
+            ${appState.cloudUser ? '☁️ Tersinkron' : '☁️ Cloud Sync'}
+          </button>
           <button class="btn btn-soft btn-sm" id="btn-pin-settings">
             ${appState.appPinHash ? '🔐 PIN Aktif' : '🔓 Pasang PIN'}
           </button>
@@ -138,6 +142,13 @@ export function renderBookshelf(container, { onOpenBook, onReload }) {
       showToast('🎨 Tema aplikasi diganti!');
     };
   });
+
+  // Cloud Sync Modal
+  container.querySelector('#btn-cloud-sync').onclick = () => {
+    openCloudSyncModal(async () => {
+      if (onReload) await onReload();
+    });
+  };
 
   // PIN Settings
   container.querySelector('#btn-pin-settings').onclick = () => {
