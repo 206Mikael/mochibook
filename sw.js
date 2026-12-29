@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mochibook-v2';
+const CACHE_NAME = 'mochibook-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -12,10 +12,12 @@ const ASSETS = [
   './styles/pet.css',
   './styles/mobile.css',
   './js/app.js',
+  './js/cloud.js',
   './js/db.js',
   './js/data.js',
   './js/crypto.js',
   './js/state.js',
+  './js/components/cloudModal.js',
   './js/components/pinLock.js',
   './js/components/bookshelf.js',
   './js/components/editor.js',
