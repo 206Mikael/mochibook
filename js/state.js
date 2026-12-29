@@ -21,6 +21,8 @@ export const appState = {
   stampInkColor: '#d85784',
   pet: null,
   petAnim: 'idle',
+  cloudUser: null,
+  lastSyncedAt: null,
 };
 
 export function showToast(message) {
