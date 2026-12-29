@@ -1,0 +1,22 @@
+{
+  "name": "MochiBook — Cute Digital Journal",
+  "short_name": "MochiBook",
+  "description": "Aplikasi journaling lucu & estetik dengan rak buku 3D, editor ala Google Docs, photobox, selotip, audio, stiker, cap, hand-drawn, pet streak, dan flipbook preview.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#e6f3ff",
+  "theme_color": "#ffd1e3",
+  "icons": [
+    {
+      "src": "icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
