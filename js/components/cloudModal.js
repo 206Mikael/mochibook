@@ -78,7 +78,10 @@ export function openCloudSyncModal(onSynced) {
           </div>
           <div class="form-group">
             <label class="form-label">Password (minimal 6 karakter)</label>
-            <input type="password" class="form-input" id="cld-pass" required minlength="6" placeholder="••••••" autocomplete="${mode === 'login' ? 'current-password' : 'new-password'}" />
+            <div style="position:relative;display:flex;align-items:center;">
+              <input type="password" class="form-input" id="cld-pass" required minlength="6" placeholder="••••••" autocomplete="${mode === 'login' ? 'current-password' : 'new-password'}" style="padding-right:44px;" />
+              <button type="button" id="cld-toggle-pass" aria-label="Tampilkan atau sembunyikan password" title="Lihat / sembunyikan password" style="position:absolute;right:8px;width:32px;height:32px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem;color:var(--text-muted);">👁️</button>
+            </div>
           </div>
           <div class="pin-error" id="cld-err" style="text-align:left;margin-top:0;margin-bottom:8px;"></div>
           <div class="modal-footer">
@@ -92,6 +95,15 @@ export function openCloudSyncModal(onSynced) {
 
       card.querySelector('#cld-close').onclick = close;
       card.querySelector('#cld-cancel').onclick = close;
+      const passInput = card.querySelector('#cld-pass');
+      const togglePassBtn = card.querySelector('#cld-toggle-pass');
+      if (passInput && togglePassBtn) {
+        togglePassBtn.onclick = () => {
+          const showing = passInput.type === 'text';
+          passInput.type = showing ? 'password' : 'text';
+          togglePassBtn.textContent = showing ? '👁️' : '🙈';
+        };
+      }
       card.querySelectorAll('[data-cmode]').forEach((b) => {
         b.onclick = () => {
           mode = b.dataset.cmode;
