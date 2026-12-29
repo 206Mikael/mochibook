@@ -47,7 +47,12 @@ export async function initCloudSession() {
 export async function cloudSignUp(email, password) {
   const sb = await getSupabase();
   if (!sb) throw new Error('Tidak dapat terhubung ke server Cloud (cek koneksi internet).');
-  const { data, error } = await sb.auth.signUp({ email, password });
+  const redirectUrl = `${window.location.origin}${window.location.pathname}`;
+  const { data, error } = await sb.auth.signUp({
+    email,
+    password,
+    options: { emailRedirectTo: redirectUrl },
+  });
   if (error) throw error;
   appState.cloudUser = data?.session?.user || null;
   return { user: data?.user || null, needsEmailConfirm: !data?.session };
