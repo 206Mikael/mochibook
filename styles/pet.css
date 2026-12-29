@@ -1,0 +1,358 @@
+/* =========================================================
+   MochiBook 2D Pet Streak Animations, Corner Card & Studio
+   ========================================================= */
+
+@keyframes petBreathe {
+  0%, 100% { transform: translateY(0) scaleY(1) scaleX(1); }
+  50% { transform: translateY(-3px) scaleY(1.03) scaleX(0.98); }
+}
+@keyframes petJump {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  20% { transform: translateY(4px) scale(1.06, 0.92); }
+  50% { transform: translateY(-20px) scale(0.96, 1.06); }
+  80% { transform: translateY(2px) scale(1.04, 0.95); }
+}
+@keyframes petEat {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  25% { transform: translateY(2px) rotate(-3deg) scale(1.03, 0.97); }
+  50% { transform: translateY(-2px) rotate(3deg) scale(0.98, 1.02); }
+  75% { transform: translateY(2px) rotate(-2deg) scale(1.04, 0.96); }
+}
+@keyframes petSleep {
+  0%, 100% { transform: translateY(4px) scale(1.04, 0.94); }
+  50% { transform: translateY(2px) scale(1.08, 0.91); }
+}
+@keyframes petWrite {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  35% { transform: translateY(-3px) rotate(2.5deg); }
+  70% { transform: translateY(1px) rotate(-1.5deg); }
+}
+@keyframes petEarWiggle {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(6deg); }
+}
+@keyframes petTailWag {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(14deg); }
+}
+@keyframes petFloatUp {
+  0% { opacity: 0; transform: translateY(8px) scale(0.7); }
+  30% { opacity: 1; transform: translateY(-6px) scale(1); }
+  100% { opacity: 0; transform: translateY(-32px) scale(1.08); }
+}
+@keyframes petBlinkEyes {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.1); }
+}
+@keyframes petAuraPulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.96); }
+  50% { opacity: 0.85; transform: scale(1.05); }
+}
+@keyframes petShadowPulse {
+  0%, 100% { transform: scaleX(1); opacity: 0.24; }
+  50% { transform: scaleX(0.78); opacity: 0.14; }
+}
+
+.pet-svg.anim-idle .pet-rig { animation: petBreathe 2.8s ease-in-out infinite; transform-origin: 100px 168px; }
+.pet-svg.anim-happy .pet-rig { animation: petJump 0.85s ease-in-out infinite; transform-origin: 100px 168px; }
+.pet-svg.anim-eat .pet-rig { animation: petEat 0.65s ease-in-out infinite; transform-origin: 100px 168px; }
+.pet-svg.anim-sleep .pet-rig { animation: petSleep 3.2s ease-in-out infinite; transform-origin: 100px 168px; }
+.pet-svg.anim-write .pet-rig { animation: petWrite 1.05s ease-in-out infinite; transform-origin: 100px 168px; }
+
+.pet-svg.anim-happy .pet-shadow { animation: petShadowPulse 0.85s ease-in-out infinite; transform-origin: 100px 175px; }
+.pet-svg .pet-eyes-open { animation: petBlinkEyes 4.2s ease-in-out infinite; transform-origin: 100px 104px; }
+.pet-svg .pet-tail { animation: petTailWag 1.8s ease-in-out infinite; transform-origin: 146px 142px; }
+.pet-svg .pet-ear-l { animation: petEarWiggle 2.4s ease-in-out infinite; transform-origin: 68px 66px; }
+.pet-svg .pet-ear-r { animation: petEarWiggle 2.4s ease-in-out infinite reverse; transform-origin: 132px 66px; }
+.pet-svg .adult-aura { animation: petAuraPulse 2.6s ease-in-out infinite; transform-origin: 100px 112px; }
+
+.pet-svg .fx-float-1 { animation: petFloatUp 1.8s ease-out infinite; }
+.pet-svg .fx-float-2 { animation: petFloatUp 1.8s ease-out 0.6s infinite; }
+.pet-svg .fx-float-3 { animation: petFloatUp 1.8s ease-out 1.2s infinite; }
+
+/* =========================================================
+   BOOKSHELF PET STREAK BANNER CARD
+   ========================================================= */
+
+.pet-streak-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 22px;
+  margin-bottom: 28px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-surface-soft) 100%);
+  border: 2px solid var(--border-soft);
+  box-shadow: var(--shadow-md);
+  flex-wrap: wrap;
+}
+
+.pet-streak-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+.pet-stage-bubble {
+  width: 112px;
+  height: 112px;
+  border-radius: 26px;
+  background: radial-gradient(circle at 50% 35%, #fff8fb 0%, var(--accent-tertiary) 100%);
+  border: 2px dashed var(--border-strong);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 4px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+.pet-stage-bubble:hover {
+  transform: scale(1.04);
+}
+
+.pet-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pet-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pet-name-heading {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.streak-fire-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-primary);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  box-shadow: 0 3px 10px rgba(236, 109, 152, 0.26);
+}
+
+.stage-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-primary-hover);
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.pet-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 340px;
+}
+
+.pet-progress-bar {
+  flex: 1;
+  min-width: 150px;
+  height: 9px;
+  border-radius: 99px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  overflow: hidden;
+}
+
+.pet-progress-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent-secondary), var(--accent-primary));
+  transition: width 0.35s ease;
+}
+
+.pet-progress-text {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.pet-streak-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* =========================================================
+   EDITOR SIDEBAR MINI PET COMPANION
+   ========================================================= */
+
+.editor-pet-widget {
+  padding: 10px 12px;
+  border-top: 1.5px dashed var(--border-soft);
+  background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-surface-soft) 100%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+.editor-pet-widget:hover {
+  background: var(--bg-surface-hover);
+}
+
+.editor-pet-avatar {
+  width: 62px;
+  height: 62px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1.5px solid var(--border-soft);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 2px;
+  flex-shrink: 0;
+}
+
+.editor-pet-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.editor-pet-name {
+  font-size: 0.82rem;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.editor-pet-status {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* =========================================================
+   PET SANCTUARY / STUDIO MODAL
+   ========================================================= */
+
+.pet-modal-card {
+  max-width: 780px;
+  padding: 16px 22px;
+}
+.pet-modal-card .modal-header {
+  margin-bottom: 10px;
+}
+.pet-modal-card .modal-footer {
+  margin-top: 12px;
+  padding-top: 10px;
+}
+
+.pet-studio-top {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.pet-studio-room {
+  border-radius: 18px;
+  border: 1.5px solid var(--border-soft);
+  background: radial-gradient(circle at 50% 35%, #fff7fa 0%, var(--bg-surface-soft) 72%, var(--accent-tertiary) 100%);
+  min-height: 192px;
+  padding: 12px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.pet-studio-stage-holder {
+  height: 148px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.pet-picker-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.pet-pick-card {
+  padding: 6px 5px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border-soft);
+  background: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+.pet-pick-card:hover {
+  border-color: var(--accent-primary);
+}
+.pet-pick-card.active {
+  background: var(--bg-surface-soft);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.pet-lineup-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  align-items: end;
+}
+
+.pet-lineup-item {
+  padding: 6px 5px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border-soft);
+  background: var(--bg-surface-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  min-height: 118px;
+  text-align: center;
+}
+.pet-lineup-item.unlocked {
+  background: var(--bg-surface);
+}
+.pet-lineup-item.active {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+.pet-lineup-item.locked {
+  opacity: 0.65;
+}
+
+@media (max-width: 720px) {
+  .pet-studio-top {
+    grid-template-columns: 1fr;
+  }
+  .pet-picker-row,
+  .pet-lineup-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
