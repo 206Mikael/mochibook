@@ -1,0 +1,169 @@
+/* =========================================================
+   MochiBook Design Tokens & Switchable Pastel Themes
+   ========================================================= */
+
+:root {
+  /* Default: Coquette Pink */
+  --bg-app: #fff6f9;
+  --bg-pattern: radial-gradient(#ffd6e4 1.2px, transparent 1.2px);
+  --bg-surface: #ffffff;
+  --bg-surface-soft: #fff0f5;
+  --bg-surface-hover: #ffe6ef;
+  --bg-toolbar: rgba(255, 255, 255, 0.92);
+
+  --accent-primary: #ec6d98;
+  --accent-primary-hover: #df5584;
+  --accent-soft: #ffd6e5;
+  --accent-secondary: #f9b5cc;
+  --accent-tertiary: #fde6ef;
+
+  --text-main: #4a3440;
+  --text-muted: #8c6d7d;
+  --text-light: #b598a7;
+  --text-on-accent: #ffffff;
+
+  --border-soft: #f5d5e0;
+  --border-strong: #ebb4c8;
+
+  --shelf-wood-top: #f7e4d4;
+  --shelf-wood-front: #e7cbb3;
+  --shelf-wood-shadow: rgba(155, 102, 84, 0.18);
+
+  --shadow-sm: 0 2px 8px rgba(186, 104, 134, 0.10);
+  --shadow-md: 0 8px 24px rgba(186, 104, 134, 0.14);
+  --shadow-lg: 0 18px 42px rgba(145, 76, 102, 0.18);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+
+  --font-ui: 'Quicksand', 'Nunito', system-ui, -apple-system, sans-serif;
+  --font-hand: 'Caveat', cursive;
+  --font-cute: 'Patrick Hand', cursive;
+  --font-serif: 'Playfair Display', Georgia, serif;
+}
+
+/* Theme 2: Matcha Cream */
+[data-theme="matcha"] {
+  --bg-app: #f6f9f2;
+  --bg-pattern: radial-gradient(#d7e6c9 1.2px, transparent 1.2px);
+  --bg-surface: #ffffff;
+  --bg-surface-soft: #eef5e7;
+  --bg-surface-hover: #e3efd7;
+  --bg-toolbar: rgba(255, 255, 255, 0.92);
+
+  --accent-primary: #7ca86b;
+  --accent-primary-hover: #679456;
+  --accent-soft: #d9ebd0;
+  --accent-secondary: #b7d7a8;
+  --accent-tertiary: #edf5e8;
+
+  --text-main: #354231;
+  --text-muted: #6c7c66;
+  --text-light: #9cad96;
+
+  --border-soft: #d7e5cf;
+  --border-strong: #b6cfa9;
+
+  --shelf-wood-top: #f2e5cf;
+  --shelf-wood-front: #dfcca9;
+  --shelf-wood-shadow: rgba(114, 128, 92, 0.18);
+
+  --shadow-sm: 0 2px 8px rgba(99, 133, 83, 0.10);
+  --shadow-md: 0 8px 24px rgba(99, 133, 83, 0.14);
+  --shadow-lg: 0 18px 42px rgba(78, 107, 65, 0.18);
+}
+
+/* Theme 3: Lavender Dream */
+[data-theme="lavender"] {
+  --bg-app: #f9f6ff;
+  --bg-pattern: radial-gradient(#e2d4fb 1.2px, transparent 1.2px);
+  --bg-surface: #ffffff;
+  --bg-surface-soft: #f2ecff;
+  --bg-surface-hover: #e8ddff;
+  --bg-toolbar: rgba(255, 255, 255, 0.92);
+
+  --accent-primary: #9c7ce3;
+  --accent-primary-hover: #8562d6;
+  --accent-soft: #e2d5fc;
+  --accent-secondary: #c9b5f7;
+  --accent-tertiary: #f1eaff;
+
+  --text-main: #3d3352;
+  --text-muted: #766a8f;
+  --text-light: #a599bd;
+
+  --border-soft: #e1d6f5;
+  --border-strong: #c6b3eb;
+
+  --shelf-wood-top: #eee4f7;
+  --shelf-wood-front: #d9c8eb;
+  --shelf-wood-shadow: rgba(118, 92, 166, 0.18);
+
+  --shadow-sm: 0 2px 8px rgba(133, 100, 196, 0.10);
+  --shadow-md: 0 8px 24px rgba(133, 100, 196, 0.14);
+  --shadow-lg: 0 18px 42px rgba(102, 74, 158, 0.18);
+}
+
+/* Theme 4: Peach Sorbet */
+[data-theme="peach"] {
+  --bg-app: #fff8f3;
+  --bg-pattern: radial-gradient(#ffdec8 1.2px, transparent 1.2px);
+  --bg-surface: #ffffff;
+  --bg-surface-soft: #fff0e5;
+  --bg-surface-hover: #ffe4d1;
+  --bg-toolbar: rgba(255, 255, 255, 0.92);
+
+  --accent-primary: #ef8a62;
+  --accent-primary-hover: #e07248;
+  --accent-soft: #ffdcc9;
+  --accent-secondary: #ffc2a3;
+  --accent-tertiary: #fff0e6;
+
+  --text-main: #4c372d;
+  --text-muted: #8c6e61;
+  --text-light: #b89b8e;
+
+  --border-soft: #f5dccb;
+  --border-strong: #ebbfa4;
+
+  --shelf-wood-top: #f9e6d2;
+  --shelf-wood-front: #e8cca9;
+  --shelf-wood-shadow: rgba(168, 106, 74, 0.18);
+
+  --shadow-sm: 0 2px 8px rgba(196, 118, 82, 0.10);
+  --shadow-md: 0 8px 24px rgba(196, 118, 82, 0.14);
+  --shadow-lg: 0 18px 42px rgba(158, 89, 58, 0.18);
+}
+
+/* Theme 5: Butter Cream */
+[data-theme="butter"] {
+  --bg-app: #fffcf0;
+  --bg-pattern: radial-gradient(#f5e6b0 1.2px, transparent 1.2px);
+  --bg-surface: #ffffff;
+  --bg-surface-soft: #fdf6dc;
+  --bg-surface-hover: #faedc0;
+  --bg-toolbar: rgba(255, 255, 255, 0.92);
+
+  --accent-primary: #d99b38;
+  --accent-primary-hover: #c28523;
+  --accent-soft: #fae6b1;
+  --accent-secondary: #f3d27d;
+  --accent-tertiary: #fcf4dc;
+
+  --text-main: #4a3f28;
+  --text-muted: #857659;
+  --text-light: #b3a486;
+
+  --border-soft: #efe1b8;
+  --border-strong: #dfc98a;
+
+  --shelf-wood-top: #f7ebd2;
+  --shelf-wood-front: #e3d0a8;
+  --shelf-wood-shadow: rgba(156, 128, 68, 0.18);
+
+  --shadow-sm: 0 2px 8px rgba(184, 142, 62, 0.10);
+  --shadow-md: 0 8px 24px rgba(184, 142, 62, 0.14);
+  --shadow-lg: 0 18px 42px rgba(148, 112, 46, 0.18);
+}
